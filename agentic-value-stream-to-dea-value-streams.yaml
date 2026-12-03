@@ -1,0 +1,1058 @@
+# Mapping model: Agentic Value Stream concept to the DEA value stream catalog
+#
+# Source concept: ES:CONCEPT:agentic-value-stream
+#   (Enterprise-Semantics/agentic-value-stream, concept.yaml v1.7.0,
+#    lifecycle status candidate)
+# Target catalog: technehub-labs/dea-catalog-value-streams
+#   (catalog id dea:catalog-value-streams, version 1.0.0, metamodel 1.0.0,
+#    111 canonical entries, 396 value stages)
+# Companion analysis files:
+#   dea_inventory.json          full enumeration of the 111 catalog entries
+#   dea_agentic_candidates.yaml demonstration candidates and rejected patterns
+#
+# House style: no en-dash (U+2013), no em-dash (U+2014). Colons and semicolons
+# are used instead. Two-space YAML indentation.
+
+id: DEA:MAP:agentic-value-stream-to-dea-value-stream-catalog
+mapping_id: DEA:MAP:agentic-value-stream-to-dea-value-stream-catalog
+mapping_type: specialisation
+status: candidate
+version: "1.0.0"
+date: "2026-12-03"
+canonical_name: Agentic Value Stream to DEA value stream catalog mapping
+governance: enterprise-architecture-analysis
+
+relationship:
+  type: specialises
+  from: ES:CONCEPT:agentic-value-stream
+  to: dea:catalog-value-streams
+  statement: >-
+    The Agentic Value Stream specialises the DEA Value Stream. The DEA
+    catalog supplies the value stream identity, scope, stage decomposition,
+    applicability, and outcome semantics that the specialisation anchors to.
+    Agentic participation is carried as an overlay on top of existing catalog
+    fields; it is not a parallel ontology of agentic value streams.
+  base_anchor:
+    concept: ES:CONCEPT:value-stream
+    catalog_element: catalog entry of type ValueStream
+    note: >-
+      Per the concept's qualification block, the Value-Stream Foundation
+      (AVS-VAL-01) is prerequisite and the specialisation is anchored to a
+      Value Stream. In this target every catalog entry is of type ValueStream
+      with a metamodel_pin of 1.0.0, so the anchor holds by construction for
+      all 111 entries.
+
+semantic_authority:
+  source: enterprise-semantics
+  note: >-
+    The Agentic Value Stream concept is the sole semantic authority for what
+    agentic participation means, for the qualification conditions, for the
+    thirteen invariants, and for the boundary assertions. The DEA catalog is
+    the sole semantic authority for value stream identity, definition,
+    scope, stage names, entry and exit criteria, outcome, applicability, and
+    metrics. Neither source may redefine the other, and every statement in
+    this mapping is derived by reading the two artifacts, not by asserting a
+    shared meaning.
+  no_modification: >-
+    The DEA value stream catalog is NOT modified by this mapping. No entity
+    YAML file, no CATALOG.yaml index entry, no schemas/entity.schema.json
+    property, and no classification vocabulary is added, renamed, removed, or
+    reinterpreted. The catalog schema is closed (additionalProperties false),
+    and this mapping introduces no new catalog field. Agentic qualification
+    is expressed only through the overlay fields declared in
+    qualification_bridge.overlay_fields, which live outside the catalog and
+    reference catalog fields by name.
+  no_additional_ontology: >-
+    No Agentic Value Stage, Agentic Process, Agentic Workflow, Agentic
+    Operation, or Agentic Activity construct is introduced. Agentic
+    participation is a relationship realized within a catalog value stage, per
+    the concept's own prohibited-constructs rule.
+
+boundary_assertions:
+- id: DEA-MAP-BND-001
+  description: >-
+    The DEA value stream catalog contains NO agentic content. A search of all
+    111 entity YAML files returns zero occurrences of the token "agentic", and
+    the catalog index, the entity schema, and the evidence register contain
+    none either. Agentic qualification is therefore never asserted by the
+    catalog itself and must always be carried by the overlay.
+- id: DEA-MAP-BND-002
+  description: >-
+    The DEA catalog schema admits no agentic field. schemas/entity.schema.json
+    declares additionalProperties false with a closed property set of 25
+    names, none of which expresses intent, authority, interpretation, action
+    selection, participation, realization mode, or materiality. Any claim
+    that a catalog entry is agentic must therefore be an overlay claim, and
+    an overlay claim is not a catalog claim.
+- id: DEA-MAP-BND-003
+  description: >-
+    The catalog does not define agentic qualification, and this mapping does
+    not create a second qualification procedure. The normative qualification
+    test remains the concept's: all seven required values hold, none of the
+    seven exclusion conditions holds, and materiality holds.
+- id: DEA-MAP-BND-004
+  description: >-
+    Autonomous Value Stream is NOT canonicalised and is NOT introduced by this
+    mapping. Qualification remains compatible with supervised, reviewed, or
+    constrained participation, per the concept's non-requirement of autonomy.
+- id: DEA-MAP-BND-005
+  description: >-
+    AI is NOT a requirement and is NOT implied. The catalog's stage records
+    contain no technology field, so an overlay that qualifies a stage as
+    agentic asserts nothing about implementation technology. A non-AI
+    agentic participant may satisfy the qualification.
+- id: DEA-MAP-BND-006
+  description: >-
+    Automation is NOT a requirement and is NOT implied. The catalog's
+    capability and process references describe enabling capability and
+    realizing process; they do not assert that realization is automated,
+    manual, or agentic. Those are realization-mode assertions and belong to
+    the overlay.
+- id: DEA-MAP-BND-007
+  description: >-
+    Human discretion only does NOT qualify. A catalog entry whose every
+    stage is discretionary human work with no delegated intent to any
+    non-human agentic participant fails the exclusion condition for human
+    discretion only. The catalog's absence of an agentic field means
+    discretion cannot be inferred from the entry in either direction.
+- id: DEA-MAP-BND-008
+  description: >-
+    Deterministic pipelines do NOT qualify. Catalog entries whose stages are
+    a fixed sequence with no recorded judgement point fail the exclusion
+    condition for deterministic automation only. This is observable directly
+    from the catalog, which is why the catalog is usable as a rejection
+    source as well as a candidate source.
+- id: DEA-MAP-BND-009
+  description: >-
+    The overlay is subordinate to the catalog entry. Where the overlay and a
+    catalog field disagree, the catalog field governs the value stream
+    identity, scope, stage names, and outcome; the overlay governs only the
+    agentic participation claim.
+- id: DEA-MAP-BND-010
+  description: >-
+    The mapping is a semantic overlay, not an implementation mapping. No
+    catalog entry is modified, and no catalog entry becomes agentic merely
+    because this mapping exists.
+
+mapping_details:
+  mapping_shape: >-
+    One catalog entry plus one overlay record per candidate entry. The
+    catalog entry supplies the value stream half; the overlay supplies the
+    agentic participation half; the qualification test is applied to the
+    combination.
+  artifact_pair:
+    catalog_artifact: entities/v1-alpha/<slug>/value-streams-<slug>.yaml
+    catalog_index_artifact: CATALOG.yaml (catalog.entities array)
+    catalog_schema_artifact: schemas/entity.schema.json
+    overlay_artifact: >-
+      Not yet present in the catalog. The overlay is defined here so that a
+      later overlay artifact can be created without touching the catalog.
+  subject_cardinality: >-
+    One overlay applies to one catalog entry and names one or more of that
+    entry's value_stages as agentically realized. A catalog entry may carry
+    one overlay; an overlay may name multiple stages; a stage not named in
+    the overlay is not agentic.
+  stage_anchoring_rule: >-
+    Every agentic claim must name an existing value_stages[].name value in
+    the referenced entry. The 396 stage names across the 111 entries are the
+    complete set of legal anchors. A stage name that does not exist in the
+    referenced entry is not a legal anchor.
+  participation_scope_defaults:
+    default: stage
+    end_to_end_is_default: false
+    allowed:
+    - decision
+    - execution
+    - coordination
+    - stage
+    - cross_stage
+    - end_to_end
+    note: >-
+      Scope is a property of the overlay, not of the catalog entry. A catalog
+      entry with four stages does not imply end-to-end scope for agentic
+      participation.
+  realization_vocabulary:
+    permitted:
+    - human realization
+    - automated realization
+    - agentic realization
+    - hybrid realization
+    - multiple forms of realization
+    note: >-
+      These five values are the concept's permitted stage realization
+      constructs. The catalog has no equivalent field, so the overlay is the
+      only carrier. The catalog's value_stages[].customer_visible flag is
+      related but not equivalent: it marks externally observable stages, not
+      realization mode.
+  non_qualifying_presence_note: >-
+    The presence of a capability reference, a process reference, or a metric
+    reference in the catalog is not evidence of agentic participation. Those
+    references bind the stream to the sibling capability, process, and
+    metric catalogs. They say nothing about who acts, under what authority,
+    or by what selection mechanism.
+  selected_reference_entries:
+  - id: value-streams:value-stream-security-alert-to-remediation-j6wn3b
+    name: Security Alert to Remediation
+    agentic_stage_anchors:
+    - Triage Alert
+    - Investigate
+    - Contain
+  - id: value-streams:value-stream-incident-to-restore-7u3yyz
+    name: Incident to Restore
+    agentic_stage_anchors:
+    - Detect and Triage
+    - Respond and Mitigate
+    - Restore
+  - id: value-streams:value-stream-alert-to-report-a2qttg
+    name: Alert to Report
+    agentic_stage_anchors:
+    - Triage Alert
+    - Investigate
+    - Decide and Review
+    - File or Close
+  - id: value-streams:value-stream-adverse-event-to-signal-8ga6be
+    name: Adverse Event to Signal
+    agentic_stage_anchors:
+    - Process Case
+    - Detect and Report Signal
+  - id: value-streams:value-stream-churn-risk-to-save-pdce5j
+    name: Churn Risk to Save
+    agentic_stage_anchors:
+    - Identify Risk
+    - Intervene
+  - id: value-streams:value-stream-quote-to-bind-szgnjc
+    name: Quote to Bind
+    agentic_stage_anchors:
+    - Assess Risk
+    - Quote
+  - id: value-streams:value-stream-actuarial-data-to-price-t5vjcj
+    name: Actuarial Data to Price
+    agentic_stage_anchors:
+    - Analyze
+    - Propose Rates
+  - id: value-streams:value-stream-experiment-to-decision-pv8swh
+    name: Experiment to Decision
+    agentic_stage_anchors:
+    - Analyze and Decide
+  - id: value-streams:value-stream-trial-to-readout-ztkya5
+    name: Trial to Readout
+    agentic_stage_anchors:
+    - Monitor and Manage Data
+    - Lock and Read Out
+  - id: value-streams:value-stream-cold-chain-to-verified-3srmk2
+    name: Cold Chain to Verified
+    agentic_stage_anchors:
+    - Handle Excursions
+  - id: value-streams:value-stream-issue-to-resolve-crmbay
+    name: Issue to Resolve
+    agentic_stage_anchors:
+    - Intake Issue
+    - Diagnose
+    - Correct
+  - id: value-streams:value-stream-procure-to-pay-utma5c
+    name: Procure to Pay
+    agentic_stage_anchors:
+    - Source Supplier
+    - Settle Supplier
+
+# ---------------------------------------------------------------------------
+# Qualification bridge: how a catalog entry becomes a qualified agentic
+# value stream.
+# ---------------------------------------------------------------------------
+qualification_bridge:
+  principle: >-
+    A catalog value stream entry becomes a qualified agentic value stream when
+    the entry carries the value stream identity and the overlay carries the
+    agentic participation, and the combination passes the concept's normative
+    qualification test applied to the named stage anchors.
+  base_value_stream_identity_note: >-
+    Fields read from the catalog entry. These establish that the subject is
+    a value stream and define what is being qualified. They are never
+    rewritten by the overlay.
+  base_value_stream_identity_fields:
+  - catalog_field: id
+    role: value stream identity and stable reference
+    shape: "value-streams:<slug>"
+  - catalog_field: type
+    role: confirms the entity is a ValueStream
+    required_value: AVS-VAL-01
+  - catalog_field: name
+    role: canonical display name of the stream being qualified
+  - catalog_field: definition
+    role: end-to-end scope statement of the stream
+  - catalog_field: outcome
+    role: >-
+      the stakeholder value effect that agentic participation must
+      materially contribute to; the anchor for AVS-VAL-07
+  - catalog_field: entry_criterion
+    role: the triggering event that opens the stream
+  - catalog_field: exit_criterion
+    role: the terminal state of the stream
+  - catalog_field: scope.includes
+    role: >-
+      the in-scope activities; the outer bound of any delegated authority
+      because authority cannot exceed the stream's own scope
+  - catalog_field: scope.excludes
+    role: >-
+      the out-of-scope activities; the outer bound of any delegated
+      authority and the test for boundary adherence
+  - catalog_field: value_stages
+    role: >-
+      the stage decomposition; the anchor set for agentic participation and
+      the carrier of AVS-INV-002
+  - catalog_field: applicability.industries
+    role: >-
+      the domain frame of the stream; contextualises the authority
+      constraints that apply
+  - catalog_field: applicability.specificity
+    role: >-
+      whether the stream is enterprise-generic or industry-specific; affects
+      the transferability of the qualification demonstration
+  - catalog_field: value_stream_category
+    role: >-
+      operational, governance, support, or development; a governance stream
+      places the delegated decision inside a control obligation
+  - catalog_field: lifecycle_status
+    role: lifecycle state of the catalog entry; an entry that is not active
+      is not a qualification subject
+  - catalog_field: metrics
+    role: >-
+      the measures against which the material effect of agentic
+      participation is evidenced; supports AVS-VAL-07 and AVS-INV-008
+  - catalog_field: evidence
+    role: >-
+      the catalog evidence record (sources and rationale) that establishes
+      the stream's own admissibility, separately from agentic evidence
+  - catalog_field: provenance.ladder_passage
+    role: the admission history of the entry in the catalog
+  overlay_fields_note: >-
+    Fields carried by the overlay record, one per qualified entry. These
+    have NO counterpart in the catalog schema and therefore cannot be
+    evidenced by reading the catalog entry alone. Each is stated below with
+    the concept element it discharges.
+  overlay_fields:
+  - overlay_field: agentic_scope
+    discharges: >-
+      AVS-VAL-02 material agentic participation; the concept's participation
+      scope vocabulary
+    allowed_values:
+    - decision
+    - execution
+    - coordination
+    - stage
+    - cross_stage
+    - end_to_end
+    default: stage
+    catalog_counterpart: none
+    note: >-
+      Declares which value_stages[].name values are agentically realized
+      and at what breadth. The catalog's own stage list is the anchor set.
+  - overlay_field: delegated_intent
+    discharges: AVS-VAL-03; AVS-INV-004
+    content: >-
+      The intended outcome or progression objective entrusted to the
+      agentic participant, stated as a desired end state and not as an
+      instruction. It is anchored to the entry outcome field.
+    catalog_counterpart: none
+    partial_anchor: >-
+      outcome and value_stages[].outcome provide the objective that is
+      entrusted, but the catalog does not record that anyone is entrusted
+      with it.
+  - overlay_field: authority_context
+    discharges: AVS-VAL-04; AVS-INV-005
+    content: >-
+      The bounded authority of the agentic participant: the action space,
+      the permissions, the constraints, the thresholds, and the escalation
+      and revocation conditions. It is drawn from the entry scope and the
+      applicable regulatory, risk, and protocol context.
+    catalog_counterpart: none
+    partial_anchor: >-
+      scope.includes, scope.excludes, value_stream_category, and
+      applicability.industries delimit the constraint envelope, but the
+      catalog records no authority.
+  - overlay_field: decision_boundary
+    discharges: AVS-VAL-06; AVS-INV-007
+    content: >-
+      The set of permissible actions or progression paths available at the
+      named stage, and the criterion by which a path is selected. It must
+      establish that more than one permissible path exists and that the
+      realized path is selected contextually.
+    catalog_counterpart: none
+    partial_anchor: >-
+      value_stages[].exit_criterion sometimes names the shape of the
+      decision (for example a corrective path chosen, or a decision made
+      and reviewed), which evidences the existence of a decision point but
+      not the action space.
+  - overlay_field: intervention_model
+    discharges: >-
+      the concept's intervention governance types and its treatment of
+      human intervention as a legitimate realization pattern rather than a
+      disqualifier
+    content: >-
+      The human participation pattern (delegate to agent, escalate to
+      human, human decides and agent executes, agent decides and human
+      validates, shared progression), the point at which a human is
+      engaged, and the authority threshold that triggers it.
+    catalog_counterpart: none
+    partial_anchor: >-
+      value_stages[].customer_visible marks external observability but says
+      nothing about where or how a human is engaged.
+  - overlay_field: adaptation_scope
+    discharges: >-
+      the concept's adaptive progression characteristic; its adaptive
+      progression measurement dimension; and the exclusion condition for
+      adaptive automation only
+    content: >-
+      The degree and extent to which the participant's progression path may
+      adapt to interpreted context, and the condition under which adaptation
+      must be escalated rather than taken. Adaptation alone is not
+      qualification; adaptation without delegated intent fails.
+    catalog_counterpart: none
+  - overlay_field: realization_mode
+    discharges: >-
+      the concept's permitted stage realization constructs; the material
+      composition of realization across the named stages
+    allowed_values:
+    - human realization
+    - automated realization
+    - agentic realization
+    - hybrid realization
+    - multiple forms of realization
+    catalog_counterpart: none
+    partial_anchor: >-
+      value_stages[].customer_visible and the mix of execution-named and
+      decision-named stages are indicative but not equivalent to a
+      realization-mode statement.
+  qualification_test:
+    source: concept qualification block, normative_qualification_test
+    preconditions:
+    - the candidate is a Value Stream
+    - the candidate is a canonical, active entry in the DEA catalog
+    pass_criteria:
+    - all seven required values hold
+    - none of the seven exclusion conditions holds
+    - materiality holds
+    fail_criteria:
+    - any required value fails
+    - any exclusion condition holds
+    - materiality fails
+    evaluation_scope: >-
+      The test is evaluated per named stage anchor, then aggregated to the
+      entry. Stage-count materiality requires at least one stage whose
+      entrusted intent, bounded authority, interpretation, and action
+      selection are all present.
+  materiality_thresholds:
+    stage_count:
+      source: AVS-MAT-01
+      threshold: at least one value stage is materially agentic
+    value_effect:
+      source: AVS-MAT-02
+      threshold: >-
+        the agentic participation produces a stakeholder-observable value
+        effect; anchored to the entry outcome and to the entry metrics
+    continuity:
+      source: AVS-MAT-03
+      threshold: >-
+        the agentic participation persists across the stage realisation and is
+        not a single decision in an otherwise fixed sequence
+  non_qualification_carriers: >-
+    Catalog fields that are NOT evidence of agentic participation and must
+    not be cited as such: aggregated_capability_refs, process_refs,
+    upstream_refs, downstream_refs, metrics, customer_visible, evidence,
+    and the presence of any technology or AI system in the realizing
+    processes. These describe the value stream; they do not describe who acts
+    or under what authority.
+
+# ---------------------------------------------------------------------------
+# Cross-walk.
+# ---------------------------------------------------------------------------
+cross_walk:
+  note: >-
+    Each concept element below is mapped to the specific catalog entity fields
+    and value_stages keys that can evidence it. Where a concept element has
+    NO counterpart in the catalog, that is stated explicitly and the element
+    is marked as overlay-carried.
+
+  canonical_fields:
+  - concept_field: concept_id
+    concept_value: ES:CONCEPT:agentic-value-stream
+    catalog_counterpart: >-
+      No counterpart. The catalog has no concept layer; its identifiers are
+      entity ids of the form value-streams:<slug>.
+    catalog_fields:
+    - id
+    status: no counterpart; overlay carried
+    overlay_carrier: the overlay record identifies the concept it qualifies
+      against, by concept id and concept version
+  - concept_field: canonical_name
+    concept_value: Agentic Value Stream
+    catalog_counterpart: >-
+      Partial. The catalog's entity name field carries the name of the
+      specialized value stream, not of the specialisation.
+    catalog_fields:
+    - name
+    status: partial counterpart
+    overlay_carrier: >-
+      The overlay names the specialisation it realizes and may carry a
+      distinct label for the agentic realization of a stage.
+  - concept_field: definition
+    concept_value: >-
+      A Value Stream in which one or more material portions of value
+      realization are performed through agentic participation, where an
+      authorized actor is entrusted with an intended outcome or progression
+      objective and is able to interpret relevant context and select
+      permissible actions or progression paths within a bounded authority
+      rather than merely executing a completely predetermined sequence.
+    catalog_counterpart: >-
+      Partial. The catalog definition states what the value stream is and
+      does not state any realization property.
+    catalog_fields:
+    - definition
+    - outcome
+    - scope.includes
+    - scope.excludes
+    status: partial counterpart
+    overlay_carrier: >-
+      delegated_intent, authority_context, decision_boundary together restate
+      the realization half of the concept definition for the qualified entry
+  - concept_field: status
+    concept_value: candidate
+    catalog_counterpart: >-
+      Partial. The catalog carries a lifecycle state per entry, not per
+      specialisation.
+    catalog_fields:
+    - lifecycle_status
+    status: partial counterpart
+    overlay_carrier: the overlay carries its own status; it inherits the
+      lifecycle state of the entry it qualifies
+  - concept_field: version
+    concept_value: "1.7.0"
+    catalog_counterpart: >-
+      Partial. The catalog version is the catalog version; the entity
+      version is the entry version.
+    catalog_fields:
+    - version
+    status: partial counterpart
+    overlay_carrier: >-
+      the overlay records the concept version against which it was qualified,
+      so a concept revision can be detected as overlay drift
+  - concept_field: relationships
+    concept_value: >-
+      Agentic Value Stream specialises Value Stream; contains Agentic
+      Participation; Agentic Participation is performed by an actor, advances
+      an entrusted intent, is governed by bounded authority, interprets
+      context, selects a permissible action, affects value stream progression,
+      contributes to the value outcome, may escalate to a human, occurs within
+      a value stage, and coordinates participants.
+    catalog_counterpart: >-
+      Partial. The catalog has no agentic participation relationship, but it
+      does carry a real stream-to-stream relationship through upstream_refs
+      and downstream_refs, and a stage-to-capability and stage-to-process
+      relationship through capability_refs and process_refs.
+    catalog_fields:
+    - upstream_refs
+    - downstream_refs
+    - value_stages[].capability_refs
+    - value_stages[].process_refs
+    - aggregated_capability_refs
+    - process_refs
+    status: partial counterpart
+    overlay_carrier: >-
+      agentic_scope and the overlay's participation records carry the
+      participation relationship; the catalog supplies only the value stream
+      relations
+  - concept_field: aliases
+    concept_value: >-
+      No alias list is published on the concept record; the concept
+      repository README carries a Category line of Specialization, and the
+      concept is mirrored into sibling mapping records against the World
+      Semantic Foundation and OpenDEA under those names.
+    catalog_counterpart: >-
+      Partial. The catalog does record alternative names inside the evidence
+      rationale, for example Issue to Resolve carries an alternate name in
+      its admission rationale.
+    catalog_fields:
+    - evidence.rationale
+    status: partial counterpart
+    overlay_carrier: >-
+      the overlay may record a label for the agentic realization; it does not
+      add an alias to the catalog
+  - concept_field: classifications
+    concept_value: >-
+      Specialization under the five-category boundary taxonomy of the concept
+      governance framework: foundational reference or specialization;
+      agentic or autonomous independence; four-state matrix independence;
+      AI-not-required; cross-context materiality.
+    catalog_counterpart: >-
+      No counterpart. The catalog classification vocabulary is a different
+      and non-overlapping one: value_stream_category (operational, governance,
+      support, development) and applicability (industries, organization_types,
+      specificity) drawn from the controlled industry vocabulary.
+    catalog_fields: []
+    status: no counterpart; overlay carried
+    overlay_carrier: >-
+      the overlay carries the concept classification unchanged; the catalog
+      classifications are preserved and are not reinterpreted as concept
+      classifications
+  - concept_field: provenance
+    concept_value: >-
+      Decision records ES-ADR-005, ES-ADR-031, ES-ADR-049, ES-ADR-051,
+      ES-ADR-052, ES-ADR-053; implementation records CR-ES-005, CR-AVS-001,
+      CR-VAS-002, CR-VAS-003; reconciliation CR-AVS-001.
+    catalog_counterpart: >-
+      Partial and independent. The catalog carries its own provenance in a
+      different governance lineage: the ladder passage from candidate to
+      admitted to active, with the admitting actor and the change request
+      that admitted the entry.
+    catalog_fields:
+    - provenance.ladder_passage
+    - evidence.sources
+    - evidence.rationale
+    status: partial counterpart
+    overlay_carrier: >-
+      the overlay records the concept provenance separately; catalog
+      provenance is never rewritten
+  - concept_field: mappings
+    concept_value: >-
+      The concept maps to the World Semantic Foundation Value Stream and to
+      the OpenDEA Value Stream as semantic overlays, neither of which modifies
+      the target metamodel.
+    catalog_counterpart: >-
+      No counterpart. The catalog index carries no cross-concept mapping
+      field, and the entity schema declares no such property.
+    catalog_fields: []
+    status: no counterpart; overlay carried
+    overlay_carrier: >-
+      this document is itself the mapping record for the DEA catalog; the
+      overlay instances inherit the mapping reference
+
+  characteristics:
+  - characteristic: Delegated Intent
+    definition: >-
+      An authorised actor is entrusted with an intended outcome or progression
+      objective, distinct from receiving a predetermined instruction.
+    catalog_counterpart: >-
+      Partial. The catalog records the objective (outcome, stage outcomes) but
+      never records that it is entrusted to anyone, nor distinguishes an
+      outcome from an instruction.
+    catalog_fields:
+    - outcome
+    - value_stages[].outcome
+    - value_stages[].exit_criterion
+    - value_stages[].definition
+    status: partial counterpart
+    overlay_carrier: delegated_intent
+    inventory_note: >-
+      All 111 entries carry outcome and all 396 stages carry a stage outcome
+      and exit criterion, so the objective half is universally available; the
+      entrustment half is never available from the catalog.
+  - characteristic: Contextual Interpretation
+    definition: >-
+      The agentic participant interprets relevant context such as signals,
+      states, prior history, and stakeholder inputs in service of the
+      entrusted intent.
+    catalog_counterpart: >-
+      Partial. The catalog records the context in which a stage acts through
+      its entry criterion, exit criterion, definition, and scope, and through
+      the cross-stream links that carry related stream state, but it does not
+      record that anyone interprets that context.
+    catalog_fields:
+    - value_stages[].entry_criterion
+    - value_stages[].exit_criterion
+    - value_stages[].definition
+    - scope.includes
+    - scope.excludes
+    - upstream_refs
+    - downstream_refs
+    status: partial counterpart
+    overlay_carrier: >-
+      authority_context carries the context kinds that the participant may
+      read and interpret; delegated_intent states the intent in service of
+      which the interpretation is made
+  - characteristic: Dynamic Action Selection
+    definition: >-
+      The agentic participant selects from a set of permissible actions or
+      progression paths in pursuit of the entrusted outcome, rather than
+      executing a completely predetermined sequence.
+    catalog_counterpart: >-
+      Partial and the strongest signal available. Some catalog stage
+      definitions and exit criteria explicitly describe a selection among
+      alternatives, for example the Diagnose stage of Issue to Resolve exits
+      when the root cause is identified and corrective path chosen, and the
+      Analyze and Decide stage of Experiment to Decision produces a ship,
+      iterate, or kill decision. Other entries are purely deterministic
+      sequences and record no selection at all.
+    catalog_fields:
+    - value_stages[].definition
+    - value_stages[].exit_criterion
+    - value_stages[].outcome
+    status: partial counterpart
+    overlay_carrier: decision_boundary
+    inventory_note: >-
+      No catalog field enumerates an action space, so even where a selection
+      is evident the permissible paths and the selection criterion must be
+      supplied by the overlay.
+  - characteristic: Agentic Coordination
+    definition: >-
+      Agentic participation materially coordinates progression among
+      participants or value-realization elements.
+    catalog_counterpart: >-
+      Partial. The catalog records collaboration and dependency structurally
+      through stage-to-process and stage-to-capability references and through
+      the upstream and downstream stream links, but it records no coordinating
+      actor and no coordination scope.
+    catalog_fields:
+    - value_stages[].process_refs
+    - value_stages[].capability_refs
+    - upstream_refs
+    - downstream_refs
+    - process_refs
+    status: partial counterpart
+    overlay_carrier: >-
+      agentic_scope with the value coordination, and the overlay participation
+      records, carry the coordination claim
+  - characteristic: Adaptive Progression
+    definition: >-
+      The participation adapts its progression path to interpreted context,
+      under authority and policy that govern the adaptation.
+    catalog_counterpart: >-
+      No counterpart. The catalog describes each stage as a fixed step with a
+      fixed exit criterion. There is no field expressing how a stage may
+      deviate, and the catalog's stage model has no variability mechanism.
+    catalog_fields: []
+    status: no counterpart; overlay carried
+    overlay_carrier: adaptation_scope
+  - characteristic: Bounded Authority
+    definition: >-
+      The participation operates within an explicit, communicated authority
+      that delimits the action space, including escalation and revocation
+      conditions.
+    catalog_counterpart: >-
+      Partial. The catalog bounds the activity space of each stage through
+      scope.includes and scope.excludes and constrains the domain through
+      applicability and value_stream_category, but it records no authority,
+      no permissions, no thresholds, and no escalation or revocation
+      condition.
+    catalog_fields:
+    - scope.includes
+    - scope.excludes
+    - applicability.industries
+    - applicability.organization_types
+    - value_stream_category
+    status: partial counterpart
+    overlay_carrier: authority_context
+  - characteristic: Intervention
+    definition: >-
+      Human intervention is governed as an explicit control mechanism, with a
+      declared intervention type and a point at which human review, approval,
+      escalation, or override occurs.
+    catalog_counterpart: >-
+      No counterpart as an intervention record. The catalog's
+      value_stages[].customer_visible flag marks whether a stage is externally
+      observable, which is a different property: it says nothing about human
+      engagement, and 216 of 396 stages are marked not customer visible while
+      still potentially containing human review.
+    catalog_fields:
+    - value_stages[].customer_visible
+    status: no counterpart for intervention; overlay carried
+    overlay_carrier: intervention_model
+  - characteristic: Outcome Orientation
+    definition: >-
+      The participation contributes to stakeholder value realization, and the
+      effect is observable in the realized value stream outcome.
+    catalog_counterpart: >-
+      Strong. The catalog states the outcome of every entry and of every
+      stage, and it carries at least one metric per entry, with 50 stages
+      carrying an applies_to_stage metric binding and 41 metrics carrying a
+      metric_ref into the sibling metrics catalog.
+    catalog_fields:
+    - outcome
+    - value_stages[].outcome
+    - value_stages[].exit_criterion
+    - metrics
+    - metrics[].applies_to_stage
+    - metrics[].metric_ref
+    status: counterpart present
+    overlay_carrier: >-
+      no overlay field is needed for the outcome itself; the overlay states
+      which stage anchor carries the contribution to that outcome
+
+  invariants:
+  - invariant_id: AVS-INV-001
+    invariant_name: Value-Stream Anchor Invariant
+    assertion: >-
+      Every Agentic Value Stream MUST be anchored to a Value Stream. AVS is a
+      specialisation, not a parallel construct.
+    catalog_counterpart: counterpart present
+    status: counterpart present
+    catalog_fields:
+    - id
+    - type
+    - metamodel_pin
+    - name
+    - definition
+    evidence_in_catalog: >-
+      All 111 entries declare type ValueStream and metamodel_pin 1.0.0, and
+      every id is of the form value-streams:<slug>. The anchor therefore
+      holds by construction.
+    overlay_carrier: none required
+  - invariant_id: AVS-INV-002
+    invariant_name: Stage Composition Invariant
+    assertion: >-
+      An Agentic Value Stream MUST contain one or more Value Stages. The
+      stage construct is preserved.
+    catalog_counterpart: counterpart present
+    status: counterpart present
+    catalog_fields:
+    - value_stages
+    - value_stages[].name
+    - value_stages[].definition
+    - value_stages[].entry_criterion
+    - value_stages[].exit_criterion
+    - value_stages[].outcome
+    - value_stages[].capability_refs
+    evidence_in_catalog: >-
+      111 entries carry 396 stages in total, 3 to 5 stages per entry, and
+      every stage carries the seven properties the entity schema requires.
+      No parallel stage construct is introduced.
+    overlay_carrier: none required
+  - invariant_id: AVS-INV-003
+    invariant_name: Material Agentic Participation Invariant
+    assertion: >-
+      An Agentic Value Stream MUST contain at least one Value Stage whose
+      realisation is materially agentic.
+    catalog_counterpart: >-
+      No counterpart. The catalog cannot identify a materially agentic stage
+      because it records no realization property at all.
+    catalog_fields: []
+    evidence_in_catalog: >-
+      The absence is verifiable: a search of all 111 entity files returns
+      zero occurrences of the token agentic.
+    status: no counterpart; overlay carried
+    overlay_carrier: agentic_scope
+  - invariant_id: AVS-INV-004
+    invariant_name: Delegated Intent Invariant
+    assertion: >-
+      For each materially agentic Value Stage, there MUST be an entrusted
+      intent declared by a stakeholder.
+    catalog_counterpart: >-
+      Partial. The catalog declares the objective of each stage but never
+      declares that it is entrusted, nor by whom.
+    catalog_fields:
+    - value_stages[].outcome
+    - value_stages[].exit_criterion
+    - outcome
+    status: partial counterpart
+    overlay_carrier: delegated_intent
+  - invariant_id: AVS-INV-005
+    invariant_name: Bounded Authority Invariant
+    assertion: >-
+      For each materially agentic Value Stage, there MUST be an explicit
+      bounded authority declared and communicated.
+    catalog_counterpart: >-
+      Partial. The catalog bounds the activity of the stage through scope,
+      applicability, and category, but records no authority and no
+      communication of it.
+    catalog_fields:
+    - scope.includes
+    - scope.excludes
+    - applicability.industries
+    - value_stream_category
+    status: partial counterpart
+    overlay_carrier: authority_context
+  - invariant_id: AVS-INV-006
+    invariant_name: Contextual Interpretation Invariant
+    assertion: >-
+      For each materially agentic Value Stage, the agentic participant MUST
+      interpret relevant context in service of the entrusted intent.
+    catalog_counterpart: >-
+      Partial. The catalog states the context a stage acts upon but records no
+      interpreter.
+    catalog_fields:
+    - value_stages[].entry_criterion
+    - value_stages[].exit_criterion
+    - value_stages[].definition
+    status: partial counterpart
+    overlay_carrier: authority_context
+  - invariant_id: AVS-INV-007
+    invariant_name: Action Selection Invariant
+    assertion: >-
+      For each materially agentic Value Stage, the agentic participant MUST
+      select from a set of permissible actions or progression paths.
+    catalog_counterpart: >-
+      Partial and evidence-dependent. Some stage records name a selection
+      explicitly, for example the Diagnose stage of Issue to Resolve and the
+      Analyze and Decide stage of Experiment to Decision. Others record a
+      fixed sequential step. The catalog never enumerates the permissible set.
+    catalog_fields:
+    - value_stages[].definition
+    - value_stages[].exit_criterion
+    status: partial counterpart
+    overlay_carrier: decision_boundary
+  - invariant_id: AVS-INV-008
+    invariant_name: Value-Realisation Invariant
+    assertion: >-
+      The agentic participation MUST contribute to stakeholder value
+      realisation. Effect is observable in the realised Value Stream outcome.
+    catalog_counterpart: counterpart present
+    status: counterpart present
+    catalog_fields:
+    - outcome
+    - value_stages[].outcome
+    - metrics
+    - metrics[].applies_to_stage
+    - metrics[].metric_ref
+    evidence_in_catalog: >-
+      Every entry carries an outcome and at least one metric, and 50 metric
+      bindings attach a measure to a named stage, which is where the effect
+      of an agentic decision can be observed.
+    overlay_carrier: >-
+      the overlay names the stage anchor that carries the contribution and
+      the metric against which it is evidenced
+  - invariant_id: AVS-INV-009
+    invariant_name: AI-Not-Required Invariant
+    assertion: >-
+      The qualification does NOT require AI. A non-AI agentic participant may
+      satisfy all conditions.
+    catalog_counterpart: >-
+      Neutral. The catalog carries no technology field, so it neither
+      requires nor excludes AI.
+    catalog_fields: []
+    status: satisfied by construction; no overlay carrier required
+    overlay_carrier: >-
+      the overlay asserts no implementation technology; realization_mode
+      names the realization form and not the technology
+  - invariant_id: AVS-INV-010
+    invariant_name: Autonomy-Not-Required Invariant
+    assertion: >-
+      The qualification does NOT require autonomy. AVS and Autonomous Value
+      Stream are complementary, not overlapping.
+    catalog_counterpart: >-
+      No counterpart. The catalog records no autonomy level.
+    catalog_fields: []
+    status: no counterpart; overlay carried
+    overlay_carrier: >-
+      authority_context bounds the participation without asserting autonomy,
+      and the overlay does not create an autonomous value stream construct
+  - invariant_id: AVS-INV-011
+    invariant_name: Automation-Not-Required Invariant
+    assertion: >-
+      The qualification does NOT require automation. Manual or discretionary
+      participation at non-agentic stages is compatible.
+    catalog_counterpart: >-
+      No counterpart. The catalog's process and capability references do not
+      assert automation of any realization.
+    catalog_fields: []
+    status: no counterpart; overlay carried
+    overlay_carrier: >-
+      realization_mode permits human, automated, agentic, hybrid, and
+      multiple forms of realization across the named stages
+  - invariant_id: AVS-INV-012
+    invariant_name: Determinism-Exclusion Invariant
+    assertion: >-
+      If every stage is a completely predetermined sequence, the candidate is
+      NOT an AVS. Deterministic automation is a different construct.
+    catalog_counterpart: >-
+      Strong, and usable directly from the catalog. Stage definitions and
+      exit criteria reveal whether any stage admits a judgement point. A
+      wholly predetermined entry fails the invariant on reading alone.
+    status: counterpart present
+    catalog_fields:
+    - value_stages[].definition
+    - value_stages[].exit_criterion
+    evidence_in_catalog: >-
+      Rejected examples read as pure fixed sequences: Warehouse Inbound to Bin
+      with Receive, Check, Put Away; Make to Stock Release with Release
+      Order, Produce, Release to Stock; Vital Record to Archive with Register
+      Event, Certify, Archive.
+    overlay_carrier: decision_boundary
+  - invariant_id: AVS-INV-013
+    invariant_name: Boundary-Assertion Invariant
+    assertion: >-
+      The candidate MUST NOT collapse into Agentic Value Stage, Agentic
+      Workflow, Agentic Operations, or Autonomous Value Stream.
+    catalog_counterpart: >-
+      Neutral and consistent. The catalog has no agentic constructs to
+      collapse into, and the overlay introduces none.
+    catalog_fields: []
+    status: satisfied by construction; no overlay carrier required
+    overlay_carrier: >-
+      agentic_scope is subordinate to the catalog value stage; the overlay
+      creates no parallel stage ontology, no workflow construct, no operation
+      construct, and no autonomous stream
+
+  summary_of_gaps:
+    concept_elements_with_no_catalog_counterpart:
+    - concept_field: concept_id
+      reason: the catalog has no concept layer
+    - concept_field: classifications
+      reason: >-
+        the catalog classification vocabulary (stream category plus
+        applicability) is disjoint from the concept boundary taxonomy
+    - concept_field: mappings
+      reason: the catalog index carries no cross-concept mapping field
+    - characteristic: Adaptive Progression
+      reason: the catalog stage model has no variability mechanism
+    - characteristic: Intervention
+      reason: >-
+        customer_visible marks external observability, not human engagement
+    - invariant_id: AVS-INV-003
+      reason: the catalog records no realization property
+    - invariant_id: AVS-INV-010
+      reason: the catalog records no autonomy level
+    - invariant_id: AVS-INV-011
+      reason: the catalog does not assert automation of realization
+    overlay_fields_required: 7
+    overlay_fields:
+    - agentic_scope
+    - delegated_intent
+    - authority_context
+    - decision_boundary
+    - intervention_model
+    - adaptation_scope
+    - realization_mode
+    statement: >-
+      Eight of the thirty-one cross-walk elements have no counterpart in the
+      catalog and must be carried by the overlay rather than by the entry.
+      The remaining twenty-three elements are either a full counterpart or a
+      partial counterpart whose gap is closed by the same seven overlay
+      fields. The thirty-one elements are the ten canonical concept fields,
+      the eight characteristics, and the thirteen invariants.
+
+provenance:
+- source: >-
+    DEA value stream catalog, read from
+    https://github.com/technehub-labs/dea-catalog-value-streams at default
+    branch main.
+  artifacts_read:
+  - CATALOG.yaml
+  - schemas/entity.schema.json
+  - metamodel-pointer.yaml
+  - README.md
+  - classifications/industry-vocabulary.yaml
+  - catalog-research/evidence-register.yaml
+  - entities/v1-alpha/<slug>/value-streams-<slug>.yaml for all 111 slugs
+  note: >-
+    Read-only analysis. No repository was written to, and no pull request or
+    commit was created.
+- source: >-
+    Enterprise-Semantics agentic-value-stream concept record, read from the
+    upstream mirror concept.yaml v1.7.0.
+  note: >-
+    The concept is the semantic authority for the qualification conditions,
+    the thirteen invariants, the eight characteristics mapped here, and the
+    boundary assertions.
+- source: DEA analysis
+  note: >-
+    Counts, stage names, category distributions, applicability distributions,
+    and the absence of agentic content were computed by reading all 111
+    entity files rather than by copying any summary.
+
+cardinal_rules:
+- author: Hermes Agent, eArchitect profile
+- dash_rule: 0 en-dash (U+2013) ; 0 em-dash (U+2014)
+- no_repository_write: no commit, no push, no pull request to any GitHub repository
+- catalog_unmodified: no catalog file, index entry, or schema property altered
+- no_invented_identifiers: >-
+    every id, name, stage name, industry, metric name, and count in this
+    document was read from the catalog artifacts listed above
